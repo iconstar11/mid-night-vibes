@@ -22,7 +22,7 @@ export function SeoHead() {
   const path = usePathname();
   if (Platform.OS !== "web") return null;
   const page = PAGES[path] ?? { title: TITLE, description: DESCRIPTION };
-  // Game screens are behind the age check and aren't in the sitemap: they all point search engines at the welcome page
+  // Game screens aren't in the sitemap: they all point search engines at the welcome page
   const canonical = PAGES[path] ? SITE + path : `${SITE}/`;
   return (
     <>

@@ -1,48 +1,35 @@
-import { useState } from "react";
 import { Platform, StyleSheet, Text, View } from "react-native";
 
 import { FAQ, HEADLINE, INTRO } from "@/lib/seo";
 import { useGame } from "@/state/store";
 import { font, useColors } from "@/theme/tokens";
 import { LegalLinks } from "./LegalPage";
-import { Btn, Fine, Screen, Title } from "./ui";
+import { Btn, Fine, Screen } from "./ui";
 
-/** The gate itself, also shown to people who open a live-room link. With `about`, the welcome page also explains the
- *  app below the fold (a heading, intro and FAQ), so search engines and AI assistants have real text to read. */
-export function GateView({ onConfirm, lead, about }: { onConfirm: () => void; lead?: string; about?: boolean }) {
+/** The welcome page: the name, one line and a Start button. Below the fold it explains the app (a heading, intro and
+ *  FAQ), so search engines and AI assistants have real text to read. No age question: the 18+ part (After Dark) asks
+ *  its own when it's first turned on. */
+export function WelcomeView({ onStart }: { onStart: () => void }) {
   const c = useColors();
-  const confirm = useGame((g) => g.confirmAdult);
-  const [blocked, setBlocked] = useState(false);
+  const start = useGame((g) => g.confirmAdult);
 
-  if (blocked)
-    return (
-      <Screen>
-        <Title>Come back when you're 16.</Title>
-        <Text style={[st.lead, { color: c.muted }]}>Midnight Vibes is for players aged 16 and over.</Text>
-      </Screen>
-    );
-
-  const gate = (
+  const first = (
     <>
-      <View style={[st.seal, { borderColor: c.brass }]}><Text style={[st.sealText, { color: c.brass }]}>16+</Text></View>
-      <Text style={[st.mark, { color: c.ink }]} accessibilityRole={about ? undefined : "header"}>
+      <Text style={[st.mark, { color: c.ink }]}>
         Midnight{"\n"}<Text style={{ color: c.wine, fontFamily: font.displayItalic }}>Vibes</Text>
       </Text>
-      <Text style={[st.lead, { color: c.muted }]}>{lead ?? "Questions and dares for game night, parties and date night: Truth or Dare, Spin the Wheel and Wheel of Misfortune, tailored to your mood."}</Text>
+      <Text style={[st.lead, { color: c.muted }]}>Questions and dares for game night, parties and date night: Truth or Dare, Spin the Wheel and Wheel of Misfortune, tailored to your mood.</Text>
       <View style={{ marginTop: "auto", gap: 6 }}>
-        <Btn label="I'm 16 or older" onPress={() => { confirm(); onConfirm(); }} />
-        <Btn kind="quiet" label="I'm under 16" onPress={() => setBlocked(true)} />
+        <Btn label="Start playing" onPress={() => { start(); onStart(); }} />
         <Fine>Every dare is optional. Skip anything, any time.</Fine>
         <LegalLinks />
       </View>
     </>
   );
-  if (!about) return <Screen>{gate}</Screen>;
-
   return (
     <Screen scroll>
-      {/* The gate fills the first screen; the explanation waits below it */}
-      <View style={[st.first, { minHeight: FIRST_SCREEN }]}>{gate}</View>
+      {/* The name and Start button fill the first screen; the explanation waits below it */}
+      <View style={[st.first, { minHeight: FIRST_SCREEN }]}>{first}</View>
       <View style={st.about}>
         <Text style={[st.kicker, { color: c.brass }]}>ABOUT MIDNIGHT VIBES</Text>
         <Text style={[st.h1, { color: c.ink }]} role="heading" aria-level={1}>{HEADLINE}</Text>
@@ -65,9 +52,7 @@ export function GateView({ onConfirm, lead, about }: { onConfirm: () => void; le
 const FIRST_SCREEN = (Platform.OS === "web" ? "calc(100svh - 40px)" : "92%") as `${number}%`;
 
 const st = StyleSheet.create({
-  seal: { width: 64, height: 64, borderRadius: 32, borderWidth: 2, alignItems: "center", justifyContent: "center", marginTop: "8%" },
-  sealText: { fontFamily: font.heavy, letterSpacing: 0.6 },
-  mark: { fontFamily: font.display, fontSize: 72, lineHeight: 68 },
+  mark: { marginTop: "12%",  fontFamily: font.display, fontSize: 72, lineHeight: 68 },
   lead: { fontFamily: font.body, fontSize: 17, lineHeight: 25, maxWidth: 320 },
   first: { gap: 18 },
   about: { gap: 12, paddingTop: 18 },

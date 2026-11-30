@@ -1,4 +1,4 @@
-// Terms, Privacy and Refunds: a readable page of headed sections, open to everyone (no age gate), so payment
+// Terms, Privacy and Refunds: a readable page of headed sections, open to everyone, so payment
 // providers and visitors can read them before signing up.
 import { router } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";

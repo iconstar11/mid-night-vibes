@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import { StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import Animated, { FadeIn, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from "react-native-reanimated";
 
-import { GateView } from "@/components/Gate";
 import { Sheet } from "@/components/Sheet";
 import { CardFace, cardLabel, cardTextSize, useCardMotion } from "@/components/TodCard";
 import { Wheel, type WheelHandle } from "@/components/Wheel";
@@ -22,14 +21,11 @@ import { FLAMES, HEAT_NAMES, font, useColors } from "@/theme/tokens";
 /** Live room viewer: midnightvibes.online/r/CODE. Follows the host's game; no controls. */
 export default function Viewer() {
   const { code } = useLocalSearchParams<{ code: string }>();
-  const adult = useGame((g) => g.adult);
-  const [, bump] = useState(0);
   const ready = useAuth((a) => a.ready);
   const email = useAuth((a) => a.email);
   const room = String(code ?? "").toUpperCase();
   const hydrated = useGame((g) => g.hydrated);
-  if (!hydrated) return null; // the saved age confirmation is still loading
-  if (!adult) return <GateView lead="You've been invited to a live game. Watch along as the host plays." onConfirm={() => bump(1)} />;
+  if (!hydrated) return null; // the saved game (and whether After Dark is open) is still loading
   if (!ready) return <Screen><Waiting text="One moment…" /></Screen>;
   if (!email) return <SignInToJoin code={room} />;
   return <Live code={room} />;

@@ -32,7 +32,7 @@ export default function Root({ children }: PropsWithChildren) {
         <meta name="apple-mobile-web-app-title" content="Midnight Vibes" />
         <ScrollViewStyleReset />
         <style dangerouslySetInnerHTML={{ __html: "body{background:#F7E6E4}@media (prefers-color-scheme: dark){body{background:#1F0A14}}" }} />
-        {/* Someone who already passed the age check: hide the welcome page (in the HTML for search engines) until the app
+        {/* Someone who has already started playing: hide the welcome page (in the HTML for search engines) until the app
             has loaded and sent them on, so it doesn't flash. The app removes the class once it has read the saved game. */}
         <style dangerouslySetInnerHTML={{ __html: "html.mv-back #root{visibility:hidden}" }} />
         <script dangerouslySetInnerHTML={{ __html: "try{if(/\"adult\":true/.test(localStorage.getItem('mv.game')||''))document.documentElement.classList.add('mv-back')}catch(e){}" }} />

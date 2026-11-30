@@ -35,7 +35,7 @@ export type GameSnapshot = {
 };
 
 type State = {
-  /** Passed the age gate (16+). */
+  /** Has started playing (tapped Start or opened a game screen). Saved as "adult" from when this was an age gate. */
   adult: boolean;
   /** Said they're 18 or older, so After Dark (heat 3, the 18+ cards and drink forfeits) is open. */
   afterDark: boolean;
