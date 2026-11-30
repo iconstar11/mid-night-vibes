@@ -98,7 +98,7 @@ export function MoodSheet({ open, onClose }: { open: boolean; onClose: () => voi
         </>
       ) : (limited || !left) && plan !== "premium" ? (
         <>
-          <Fine style={{ textAlign: "left" }}>{note || "AI writes new truths, dares and wheel wedges around it, at your heat level."}</Fine>
+          <Fine style={{ textAlign: "left" }}>{note || "AI writes new truths, dares and wheel wedges around it, at your level."}</Fine>
           <Text style={[st.left, { color: c.rose }]}>
             <Text style={{ color: c.brass }}>✦</Text> {next ? `Your next AI mood is ready on ${next}` : `You've used your ${limit} ${unit} ${period}`}
           </Text>
@@ -107,7 +107,7 @@ export function MoodSheet({ open, onClose }: { open: boolean; onClose: () => voi
         </>
       ) : (
         <>
-          <Fine style={{ textAlign: "left" }}>{note || "AI writes new truths, dares and wheel wedges around it, at your heat level."}</Fine>
+          <Fine style={{ textAlign: "left" }}>{note || "AI writes new truths, dares and wheel wedges around it, at your level."}</Fine>
           <Text style={[st.left, { color: c.muted }]}>
             <Text style={{ color: c.brass }}>✦</Text> {left} of {limit} {unit} left {period}
           </Text>

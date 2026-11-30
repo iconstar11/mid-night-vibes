@@ -5,7 +5,7 @@ export type Into = "opp" | "same" | "both";
 export type Heat = 1 | 2 | 3;
 export type CardType = "truth" | "dare";
 
-/** truth and dare prompts, each split into heat levels [Flirty, Steamy, Spicy] */
+/** truth and dare prompts, each split into heat levels [Chill, Bold, After Dark] */
 export type Deck = Record<CardType, [string[], string[], string[]]>;
 
 /** Extra wedge details. `w`: size (1 = normal; thin wedges like Free pass are rarer to land on).

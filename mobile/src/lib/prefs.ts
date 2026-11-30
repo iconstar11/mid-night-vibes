@@ -11,14 +11,14 @@ type Prefs = {
   sound: boolean;
   /** Phone vibration on wheel ticks and card picks, on by default. */
   vibration: boolean;
-  /** Wheel of Misfortune may include drink forfeits (off by default). */
+  /** Wheel of Misfortune may include drink forfeits (off by default; only with After Dark on, 18+). */
   drinks: boolean;
   wheelMode: WheelMode;
   /** The "how Misfortune differs" sheet was shown once. */
   misfortuneSeen: boolean;
-  /** Heat of the dares added to fill a short pasted list (1 Flirty, 2 Steamy, 3 Spicy). */
+  /** Heat of the dares added to fill a short pasted list (1 Chill, 2 Bold, 3 After Dark). */
   fillHeat: 1 | 2 | 3;
-  /** The heat moves up on its own during a game (Flirty → Steamy → Spicy), on by default. */
+  /** The heat moves up on its own during a game (Chill → Bold → After Dark, once After Dark is on), on by default. */
   heatRise: boolean;
 };
 

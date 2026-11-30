@@ -9,7 +9,7 @@ import { Icon, Row, Section, Toggle } from "./SettingsList";
 import { Sheet } from "./Sheet";
 import { Seg } from "./ui";
 
-export const FILL_HEATS: ["1" | "2" | "3", string][] = [["1", "Flirty"], ["2", "Steamy"], ["3", "Spicy"]];
+export const FILL_HEATS: ["1" | "2" | "3", string][] = [["1", "Chill"], ["2", "Bold"], ["3", "After Dark"]];
 
 type Props = { open: boolean; onClose: () => void; onEditWedges?: () => void; edited?: boolean; filled?: boolean };
 
@@ -24,6 +24,8 @@ export function WheelModeSheet({ open, onClose, onEditWedges, edited, filled }: 
   const drinks = usePrefs((p) => p.drinks);
   const fillHeat = usePrefs((p) => p.fillHeat);
   const setFillHeat = useGame((g) => g.setFillHeat);
+  const setDrinks = useGame((g) => g.setDrinks);
+  const afterDark = useGame((g) => g.afterDark);
   const close = () => { setPrefs({ misfortuneSeen: true }); onClose(); };
   const choose = (m: WheelMode) => { setPrefs({ wheelMode: m, misfortuneSeen: true }); onClose(); };
 
@@ -53,8 +55,8 @@ export function WheelModeSheet({ open, onClose, onEditWedges, edited, filled }: 
       </View>
 
       <Section>
-        <Row icon="glass" tint={c.wine} title="Drinks in Misfortune" detail="Adds sip forfeits. Water or juice works too."
-          right={<Toggle value={drinks} onChange={(v) => setPrefs({ drinks: v })} label="Drinks in Wheel of Misfortune" />} />
+        <Row icon="glass" tint={c.wine} title="Drinks in Misfortune" detail="18+. Adds sip forfeits. Water or juice works too."
+          right={<Toggle value={drinks && afterDark} onChange={setDrinks} label="Drinks in Wheel of Misfortune" />} />
         {onEditWedges && (
           <Row icon="edit" tint={c.plum} title="Edit sections" detail={edited ? "Your edited sections are in use" : "Add, remove or change sections"} onPress={onEditWedges} />
         )}

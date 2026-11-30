@@ -17,22 +17,22 @@ export function GateView({ onConfirm, lead, about }: { onConfirm: () => void; le
   if (blocked)
     return (
       <Screen>
-        <Title>Come back when you're 18.</Title>
-        <Text style={[st.lead, { color: c.muted }]}>Midnight Vibes is for adults only.</Text>
+        <Title>Come back when you're 16.</Title>
+        <Text style={[st.lead, { color: c.muted }]}>Midnight Vibes is for players aged 16 and over.</Text>
       </Screen>
     );
 
   const gate = (
     <>
-      <View style={[st.seal, { borderColor: c.brass }]}><Text style={[st.sealText, { color: c.brass }]}>18+</Text></View>
+      <View style={[st.seal, { borderColor: c.brass }]}><Text style={[st.sealText, { color: c.brass }]}>16+</Text></View>
       <Text style={[st.mark, { color: c.ink }]} accessibilityRole={about ? undefined : "header"}>
         Midnight{"\n"}<Text style={{ color: c.wine, fontFamily: font.displayItalic }}>Vibes</Text>
       </Text>
-      <Text style={[st.lead, { color: c.muted }]}>{lead ?? "Party games for couples and friends: Truth or Dare, Spin the Wheel and Wheel of Misfortune, tailored to your mood."}</Text>
+      <Text style={[st.lead, { color: c.muted }]}>{lead ?? "Questions and dares for game night, parties and date night: Truth or Dare, Spin the Wheel and Wheel of Misfortune, tailored to your mood."}</Text>
       <View style={{ marginTop: "auto", gap: 6 }}>
-        <Btn label="I'm 18 or older" onPress={() => { confirm(); onConfirm(); }} />
-        <Btn kind="quiet" label="I'm under 18" onPress={() => setBlocked(true)} />
-        <Fine>For consenting adults. Every dare is optional.</Fine>
+        <Btn label="I'm 16 or older" onPress={() => { confirm(); onConfirm(); }} />
+        <Btn kind="quiet" label="I'm under 16" onPress={() => setBlocked(true)} />
+        <Fine>Every dare is optional. Skip anything, any time.</Fine>
         <LegalLinks />
       </View>
     </>

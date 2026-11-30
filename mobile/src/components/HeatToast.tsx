@@ -1,4 +1,4 @@
-// "The heat is rising: Steamy ●●○" with Undo, shown for a few seconds after the heat moves up on its own.
+// "The heat is rising: Bold ●●○" with Undo, shown for a few seconds after the heat moves up on its own.
 import { useEffect } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Animated, { FadeInUp, FadeOutUp } from "react-native-reanimated";

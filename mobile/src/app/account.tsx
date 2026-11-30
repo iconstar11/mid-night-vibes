@@ -167,7 +167,7 @@ function PaidNote({ state }: { state: "waiting" | "done" | "slow" }) {
   );
 }
 
-const PERKS = ["100 AI moods a day", "AI cards and wheels for any mood", "Every heat level, every group", "Supports a small indie app"];
+const PERKS = ["100 AI moods a day", "AI cards and wheels for any mood", "Every level, every group", "Supports a small indie app"];
 
 /** Premium offers via Paystack: card (USD, monthly/yearly renew) or M-Pesa (KES, buys days). Signed-in users only. */
 function Premium() {
@@ -213,7 +213,7 @@ function Premium() {
     <LinearGradient colors={[c.wine, c.plum, mix(c.plum, "#000000", 0.35)]} start={{ x: 0, y: 0 }} end={{ x: 0.85, y: 1 }}
       style={[st.premium, { boxShadow: `0 22px 48px ${c.plum}55`, borderColor: c.brass + "55" }]}>
       <Text style={[st.premiumKicker, { color: c.brass }]}>MIDNIGHT VIBES PREMIUM</Text>
-      <Text style={[st.premiumTitle, { color: c.onAccent }]}>More moods, more heat.</Text>
+      <Text style={[st.premiumTitle, { color: c.onAccent }]}>More moods, more fun.</Text>
       {PERKS.map((p) => (
         <Text key={p} style={[st.perk, { color: c.onAccent }]}><Text style={{ color: c.brass }}>✦  </Text>{p}</Text>
       ))}
@@ -405,7 +405,7 @@ function AuthForm() {
       </View>
       {!!error && <Text style={[st.err, { color: c.rose }]}>{error}</Text>}
       <Btn label={busy ? "One moment…" : mode === "up" ? "Create free account" : "Sign in"} onPress={submit} disabled={busy} />
-      <Fine>{mode === "up" ? "18+ only. We never post anything or share your email." : "Signing in switches this phone to your account."}</Fine>
+      <Fine>{mode === "up" ? "16+ only. We never post anything or share your email." : "Signing in switches this phone to your account."}</Fine>
     </View>
   );
 }

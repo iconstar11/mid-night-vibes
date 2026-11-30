@@ -67,7 +67,7 @@ if (Platform.OS === "web" && typeof document !== "undefined") {
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); });
 }
 
-// The address the app was opened at, read before any screen redirects (the 18+ gate drops the query)
+// The address the app was opened at, read before any screen redirects (the age gate drops the query)
 const START_URL = Platform.OS === "web" && typeof window !== "undefined" ? window.location.href : "";
 
 /** Opening the app: where they came from and how. A post's short link like midnightvibes.online/t/12 arrives as

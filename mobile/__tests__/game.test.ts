@@ -1,6 +1,7 @@
 /// <reference types="jest" />
 import { COUPLE, EXTRA, GROUP, WHEELS } from "@/game/content";
 import { cardId } from "@/game/cards";
+import { AFTER_DARK_IDS, AFTER_DARK_LABELS, isAfterDarkText } from "@/game/afterDark";
 import { Draw, poolFor } from "@/game/deck";
 import { TOP_PICKS } from "@/game/topPicks";
 import { fillTarget, into, matchesFor } from "@/game/match";
@@ -21,7 +22,8 @@ describe("content", () => {
 
 describe("deck", () => {
   it("each heat level includes the levels below it", () => {
-    expect(poolFor("couple", "dare", 2)).toEqual([...COUPLE.dare[0], ...COUPLE.dare[1]]);
+    expect(poolFor("couple", "dare", 2)).toEqual([...COUPLE.dare[0], ...COUPLE.dare[1]].filter((t) => !isAfterDarkText(t)));
+    expect(poolFor("couple", "dare", 3)).toEqual([...COUPLE.dare[0], ...COUPLE.dare[1], ...COUPLE.dare[2]]);
     expect(poolFor("girls", "truth", 1).length).toBeGreaterThan(GROUP.truth[0].length);
   });
   it("never repeats until every prompt has come up", () => {
@@ -352,5 +354,43 @@ describe("filling a short pasted list", () => {
       expect(w[1][0]).toBe(src[1][1]); // the Steamy text
     }
     expect(fillWedges("group", "misfortune", 1, 0, 0.5)).toEqual([]);
+  });
+});
+
+describe("after dark (18+)", () => {
+  const groups = ["couple", "friends", "girls", "boys"] as const;
+  it("every listed id is a real card, so a typo can't let one through", () => {
+    const all = new Set<string>();
+    for (const g of groups) for (const t of ["truth", "dare"] as const) for (const x of poolFor(g, t, 3)) all.add(cardId(x));
+    for (const deck of ["couple", "group"] as const)
+      for (const w of [...WHEELS[deck], ...MISFORTUNE[deck], ...MISFORTUNE_DRINKS[deck]]) w[1].forEach((x) => all.add(cardId(x)));
+    for (const id of AFTER_DARK_IDS) expect(all.has(id)).toBe(true);
+  });
+  it("below After Dark, no 18+ card is dealt and plenty are left", () => {
+    for (const g of groups)
+      for (const t of ["truth", "dare"] as const)
+        for (const h of [1, 2] as const) {
+          const pool = poolFor(g, t, h);
+          expect(pool.some(isAfterDarkText)).toBe(false);
+          expect(pool.length).toBeGreaterThanOrEqual(10);
+        }
+  });
+  it("Chill and Bold wheels have no 18+ wedges or drinks; After Dark can", () => {
+    for (const deck of ["couple", "group"] as const)
+      for (const seed of [0.1, 0.5, 0.9])
+        for (const h of [1, 2]) {
+          for (const w of [...spinWheel(deck, null, seed, h), ...misfortuneWheel(deck, false, null, seed, h)]) {
+            expect(AFTER_DARK_LABELS.has(w[0])).toBe(false);
+            expect(w[1].slice(0, 2).some(isAfterDarkText)).toBe(false);
+          }
+        }
+    const all = [0.1, 0.3, 0.5, 0.7, 0.9].flatMap((seed) => misfortuneWheel("couple", false, null, seed, 3));
+    expect(all.some((w) => AFTER_DARK_LABELS.has(w[0]))).toBe(true);
+  });
+  it("drink forfeits need After Dark switched on", () => {
+    const base = { group: "couple" as const, ai: { state: "off", wheel: null }, edited: {}, aiMisfortune: null, wheelSeed: 0.5, heat: 2 };
+    const drinks = MISFORTUNE_DRINKS.couple;
+    expect(wheelFor({ ...base, afterDark: false }, "misfortune", true).some((w) => drinks.includes(w))).toBe(false);
+    expect(wheelFor({ ...base, afterDark: true }, "misfortune", true).some((w) => drinks.includes(w))).toBe(true);
   });
 });

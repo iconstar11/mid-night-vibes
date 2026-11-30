@@ -12,7 +12,7 @@ export const RISE = {
   minTurns: 6,
   /** …and at least this many per player, so everyone has had a go. */
   perPlayer: 2,
-  /** At least this long at a level, so fast groups don't race to Spicy. */
+  /** At least this long at a level, so fast groups don't race to the top. */
   minMinutes: 6,
   /** Comfort is judged on the last few cards. */
   window: 6,

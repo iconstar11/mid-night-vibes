@@ -122,7 +122,7 @@ function Roster() {
       </Animated.View>
 
       {mixed && roster.length > 0 && !ed && (
-        <Text style={[st.hint, { color: c.muted }]}>Flirty dares pair players up with the opposite sex. Tap a name to change who they're into.</Text>
+        <Text style={[st.hint, { color: c.muted }]}>Partner dares pair players up with the opposite sex. Tap a name to change who they're into.</Text>
       )}
 
       {mixed && ed && editing !== null && (

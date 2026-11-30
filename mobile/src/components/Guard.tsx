@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 import { useGame } from "@/state/store";
 
-/** Where they were going, as a path with its query (kept through the 18+ gate, e.g. /account?paid=1&ref=…). */
+/** Where they were going, as a path with its query (kept through the age gate, e.g. /account?paid=1&ref=…). */
 function useHere(): string {
   const path = usePathname();
   const params = useGlobalSearchParams();
@@ -20,7 +20,7 @@ export function AdultOnly({ children, needPlayers }: { children: ReactNode; need
   const adult = useGame((g) => g.adult);
   const players = useGame((g) => g.players.length);
   const here = useHere();
-  if (!hydrated) return null; // a moment while the saved 18+ confirmation and players load
+  if (!hydrated) return null; // a moment while the saved age confirmation and players load
   if (!adult) return <Redirect href={{ pathname: "/", params: { next: here } }} />;
   if (needPlayers && players < 2) return <Redirect href="/group" />;
   return <>{children}</>;

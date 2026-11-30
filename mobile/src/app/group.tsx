@@ -10,8 +10,8 @@ import { useGame } from "@/state/store";
 import { font, mix, useColors, type Colors } from "@/theme/tokens";
 
 const TILES: { id: GroupId; name: string; sub: string; sym: string; wide?: boolean; row?: boolean; colors: (c: Colors) => [string, string] }[] = [
-  { id: "couple", name: "Couple", sub: "Just the two of you", sym: "♡", wide: true, colors: (c) => [c.wine, c.plum] },
-  { id: "friends", name: "Friends", sub: "A mixed group", sym: "✦", colors: (c) => [c.brass, mix(c.brass, c.wine, 0.45)] },
+  { id: "friends", name: "Party", sub: "Friends, a mixed group", sym: "✦", wide: true, colors: (c) => [c.brass, mix(c.brass, c.wine, 0.45)] },
+  { id: "couple", name: "Date Night", sub: "Just the two of you", sym: "♡", colors: (c) => [c.wine, c.plum] },
   { id: "girls", name: "Girls' night", sub: "The girls only", sym: "❀", colors: (c) => [c.rose, c.wine] },
   { id: "boys", name: "Boys' night", sub: "The lads only", sym: "◆", wide: true, row: true, colors: (c) => [c.plum, mix(c.plum, "#000000", 0.4)] },
 ];
@@ -34,7 +34,7 @@ function Tiles() {
         {TILES.map((t, i) => (
           <Animated.View key={t.id} entering={FadeInDown.delay(i * 60).duration(420)} style={t.wide ? st.wide : st.half}>
             <Press onPress={() => pick(t.id)} scale={0.96} style={st.tileWrap} accessibilityRole="button" accessibilityLabel={t.name}>
-              <LinearGradient colors={t.colors(c)} start={{ x: 0, y: 0 }} end={{ x: 0.6, y: 1 }} style={[st.tile, t.row ? st.row : null, t.id === "couple" ? { minHeight: 150 } : null]}>
+              <LinearGradient colors={t.colors(c)} start={{ x: 0, y: 0 }} end={{ x: 0.6, y: 1 }} style={[st.tile, t.row ? st.row : null, t.id === "friends" ? { minHeight: 150 } : null]}>
                 <View style={[st.bubble, { backgroundColor: c.onAccent + "1C" }]} />
                 <Text style={[st.sym, { color: c.onAccent }]}>{t.sym}</Text>
                 <View>

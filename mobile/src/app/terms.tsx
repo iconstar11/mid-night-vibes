@@ -4,19 +4,20 @@ const SECTIONS: LegalSection[] = [
   {
     h: "Who we are",
     body: [
-      `Midnight Vibes is a party game app for adults: Truth or Dare, Spin the Wheel and Wheel of Misfortune. It is run by ${OPERATOR}. In these terms, "we" means Midnight Vibes and "you" means anyone who uses the app or the website.`,
+      `Midnight Vibes is a party game app: Truth or Dare, Spin the Wheel and Wheel of Misfortune. It is run by ${OPERATOR}. In these terms, "we" means Midnight Vibes and "you" means anyone who uses the app or the website.`,
       "By using Midnight Vibes you agree to these terms, our Privacy policy and our Refund policy. If you don't agree, please don't use the app.",
     ],
   },
   {
-    h: "Adults only, and every dare is optional",
+    h: "Age, and every dare is optional",
     body: [
       [
-        "You must be 18 or older to use Midnight Vibes, and so must everyone you play with.",
+        "You must be 16 or older to use Midnight Vibes, and so must everyone you play with.",
+        "After Dark, the boldest level, and the drink forfeits are for adults only: turn them on only if everyone playing is 18 or older. They are off unless you turn them on.",
         "Every truth, dare and forfeit is optional. Anyone can skip, say stop, or leave at any time, and nobody should be pressured.",
-        "Only touch, kiss or undress with people who clearly agree, every time. Agreeing to play is not agreeing to every dare.",
+        "Only touch or kiss someone who clearly agrees, every time. Agreeing to play is not agreeing to every dare.",
         "Don't play with anyone who is too drunk or otherwise unable to agree.",
-        "Drinks are optional and water works just as well. Food forfeits (chilli, lemon, hot sauce) are optional: skip them if you have an allergy or health reason.",
+        "Drink forfeits are off unless you turn them on, and water works just as well. Only drink alcohol if you are over the legal drinking age where you are. Food forfeits (chilli, lemon, hot sauce) are optional: skip them if you have an allergy or health reason.",
         "You are responsible for how you and your group play, and for following the law where you are.",
       ],
     ],

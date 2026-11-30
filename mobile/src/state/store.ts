@@ -26,6 +26,8 @@ export type AiState = "off" | "loading" | "ready" | "local" | "own";
 /** The game setup, saved before a guest signs in so it can be rebuilt after a page reload. */
 export type GameSnapshot = {
   adult: boolean; group: GroupId; pair: PairId; players: Player[]; heat: Heat; turn: number; mood: string;
+  /** Said 18+ for After Dark. Missing in games saved before the app became 16+, when everyone had said 18+. */
+  afterDark?: boolean;
   /** Free passes each player holds (by name). */
   passes?: Record<string, number>;
   /** Wedges the players edited by hand, per wheel. */
@@ -33,7 +35,18 @@ export type GameSnapshot = {
 };
 
 type State = {
+  /** Passed the age gate (16+). */
   adult: boolean;
+  /** Said they're 18 or older, so After Dark (heat 3, the 18+ cards and drink forfeits) is open. */
+  afterDark: boolean;
+  /** After Dark was picked but isn't open yet: the 18+ question is showing (components/AfterDarkSheet). */
+  askAfterDark: { heat?: Heat; fill?: boolean; drinks?: boolean } | null;
+  /** Drink forfeits on or off; turning them on asks the 18+ question first. */
+  setDrinks(on: boolean): void;
+  confirmAfterDark(): void;
+  cancelAfterDark(): void;
+  /** Settings: After Dark on (asks 18+ first) or off (back to Bold, no drinks). */
+  setAfterDark(on: boolean): void;
   group: GroupId;
   pair: PairId;
   players: Player[];
@@ -231,6 +244,23 @@ export const useGame = create<State>((set, get) => {
 
   return {
     adult: false,
+    afterDark: false,
+    askAfterDark: null,
+    confirmAfterDark: () => {
+      const ask = get().askAfterDark;
+      set({ afterDark: true, askAfterDark: null });
+      if (ask?.drinks) setPrefs({ drinks: true });
+      if (ask?.fill) get().setFillHeat(3);
+      if (ask?.heat) get().setHeat(ask.heat);
+    },
+    cancelAfterDark: () => set({ askAfterDark: null }),
+    setAfterDark: (on) => {
+      if (on) return void (get().afterDark || set({ askAfterDark: {} }));
+      set({ afterDark: false });
+      if (get().heat === 3) applyHeat(2);
+      if (usePrefs.getState().fillHeat === 3) setPrefs({ fillHeat: 2 });
+    },
+    setDrinks: (on) => (on && !get().afterDark ? set({ askAfterDark: { drinks: true } }) : setPrefs({ drinks: on })),
     group: "couple",
     pair: "mf",
     players: [],
@@ -253,6 +283,7 @@ export const useGame = create<State>((set, get) => {
     },
     wheelSeed: Math.random(),
     setFillHeat: (h) => {
+      if (h === 3 && !get().afterDark) return set({ askAfterDark: { fill: true } });
       setPrefs({ fillHeat: h });
       if (get().ai.state === "own") loadMood();
     },
@@ -262,15 +293,18 @@ export const useGame = create<State>((set, get) => {
 
     confirmAdult: () => set({ adult: true }),
     snapshot: () => {
-      const { adult, group, pair, players, heat, turn, mood, passes, edited } = get();
-      return { adult, group, pair, players, heat, turn, mood, passes, edited };
+      const { adult, afterDark, group, pair, players, heat, turn, mood, passes, edited } = get();
+      return { adult, afterDark, group, pair, players, heat, turn, mood, passes, edited };
     },
     restore: (s) => {
       const g = get();
       if (s.adult && !g.adult) set({ adult: true });
+      // Games saved before the app became 16+ have no afterDark: those players had said they're 18+
+      const afterDark = g.afterDark || !!s.afterDark || (s.adult && s.afterDark === undefined);
+      if (afterDark !== g.afterDark) set({ afterDark });
       if (g.players.length >= 2 || s.players.length < 2) return;
-      set({ group: s.group, pair: s.pair, players: s.players, roster: s.group === "couple" ? g.roster : s.players, heat: s.heat, turn: s.turn, mood: s.mood, passes: s.passes ?? {}, edited: s.edited ?? {} });
-      deck = new Draw(s.group, s.heat);
+      set({ group: s.group, pair: s.pair, players: s.players, roster: s.group === "couple" ? g.roster : s.players, heat: s.heat === 3 && !afterDark ? 2 : s.heat, turn: s.turn, mood: s.mood, passes: s.passes ?? {}, edited: s.edited ?? {} });
+      deck = new Draw(s.group, get().heat);
       loadMood();
     },
     setGroup: (group) => {
@@ -297,6 +331,7 @@ export const useGame = create<State>((set, get) => {
     },
     setHeat: (heat) => {
       if (heat === get().heat) return;
+      if (heat === 3 && !get().afterDark) return set({ askAfterDark: { heat } });
       // Picked by hand once the game is going: the players chose, so the heat stops rising on its own
       const midGame = get().players.length > 0 && (get().turn > 0 || get().rise.turns > 0);
       set({ rise: { ...freshRise(Date.now()), paused: get().rise.paused || midGame }, riseNote: null });
@@ -310,6 +345,7 @@ export const useGame = create<State>((set, get) => {
       set({ rise });
       if (!usePrefs.getState().heatRise || !shouldRise(s.heat, rise, Date.now(), s.players.length, riseConfig())) return;
       const to = (s.heat + 1) as Heat;
+      if (to === 3 && !s.afterDark) return; // never into After Dark on its own until someone has said 18+
       track("heat_up", {
         from: s.heat, to, turn_n: rise.turns, minutes: Math.round((Date.now() - rise.since) / 6000) / 10,
         comfort: comfort(rise.results), players_n: s.players.length, group: s.group,
@@ -358,7 +394,7 @@ export const useGame = create<State>((set, get) => {
 });
 
 // ---------- Remember the game on this device ----------
-// The 18+ confirmation, group, players, heat, mood and turn survive a reload, leaving to pay, or reopening the app,
+// The age confirmations, group, players, heat, mood and turn survive a reload, leaving to pay, or reopening the app,
 // so nobody types names again. Stored only on this device.
 const SAVE_KEY = "mv.game";
 type Saved = GameSnapshot & { roster: Player[]; at: number };
@@ -368,7 +404,7 @@ AsyncStorage.getItem(SAVE_KEY)
     const saved = raw ? (JSON.parse(raw) as Saved) : null;
     if (saved) {
       const g = useGame.getState();
-      useGame.setState({ adult: g.adult || saved.adult, roster: g.roster.length ? g.roster : saved.roster ?? [] });
+      useGame.setState({ adult: g.adult || saved.adult, afterDark: g.afterDark || !!saved.afterDark || (saved.adult && saved.afterDark === undefined), roster: g.roster.length ? g.roster : saved.roster ?? [] });
       if (!g.players.length) useGame.setState({ group: saved.group, pair: saved.pair });
       g.restore(saved); // players, heat, turn, mood (only if no game is going in memory)
     }
@@ -379,7 +415,7 @@ AsyncStorage.getItem(SAVE_KEY)
 let saveTimer: ReturnType<typeof setTimeout> | undefined;
 useGame.subscribe((s, prev) => {
   if (!s.hydrated) return; // don't overwrite the saved game before it's been read
-  if (s.adult === prev.adult && s.group === prev.group && s.pair === prev.pair && s.players === prev.players &&
+  if (s.adult === prev.adult && s.afterDark === prev.afterDark && s.group === prev.group && s.pair === prev.pair && s.players === prev.players &&
       s.roster === prev.roster && s.heat === prev.heat && s.turn === prev.turn && s.mood === prev.mood &&
       s.passes === prev.passes && s.edited === prev.edited) return;
   clearTimeout(saveTimer);

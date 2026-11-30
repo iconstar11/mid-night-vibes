@@ -105,7 +105,8 @@ Deno.serve(async (req) => {
   }
 
   // Popular moods: reuse one of a few saved results (never for personal "Picked for you" cards)
-  const key = [task, vibe.toLowerCase().replace(/\s+/g, " "), heat, audience, fill || ""].join("|");
+  // "16+": results saved before the app became 16+ were written to the old, bolder level rules
+  const key = [task, vibe.toLowerCase().replace(/\s+/g, " "), heat, audience, fill || "", "16+"].join("|");
   const { data: cached } = likes.length ? { data: null } : await admin.from("ai_cache").select("variant,payload").eq("key", key);
   if (cached && cached.length >= CACHE_VARIANTS) {
     const pick = cached[Math.floor(Math.random() * cached.length)];

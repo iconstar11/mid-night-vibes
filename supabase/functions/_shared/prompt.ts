@@ -1,9 +1,9 @@
-// Copied from legacy/server.js so the AI writes exactly the same way. Keep the two in sync until legacy/ is retired.
+// First copied from legacy/server.js; since the app became 16+ (Chill, Bold, then the 18+ After Dark level) this is the one in use.
 
 export const HEAT: Record<number, string> = {
-  1: "Flirty: sweet, romantic and playful. Compliments, memories, hand-holding, light kisses. No nudity.",
-  2: "Steamy: sensual and teasing. Kissing, close dancing, massages, suggestive talk. Clothes stay on.",
-  3: "Spicy: bold and seductive. Undressing, sensual touch, fantasies and desires, said suggestively rather than graphically.",
+  1: "Chill (suitable for players aged 16 and over): fun, sweet and playful. Funny questions, silly challenges, compliments, memories, crushes, hand-holding, hugs, a kiss on the cheek or hand.",
+  2: "Bold (suitable for players aged 16 and over): cheeky and flirty. Dating stories, embarrassing moments, crushes, pickup lines, dancing, kisses, back or shoulder massages. No undressing, no talk about sex or bodies, no 'sexy' dances or voices, nothing about bed or being alone later.",
+  3: "After Dark (18+ only, every player has said they are 18 or older): bold and seductive. Undressing, sensual touch, fantasies and desires, said suggestively rather than graphically.",
 };
 
 export const PAIRS: Record<string, string> = {
@@ -13,19 +13,19 @@ export const PAIRS: Record<string, string> = {
   any: "a couple; don't assume either partner's gender, and use gender-neutral wording",
 };
 export const GROUPS: Record<string, (n: number) => string> = {
-  friends: (n: number) => `a mixed group of ${n} adult friends`,
+  friends: (n: number) => `a mixed group of ${n} friends`,
   girls: (n: number) => `a girls' night: ${n} women who are friends`,
   boys: (n: number) => `a boys' night: ${n} men who are friends`,
 };
 
-export const SYSTEM = `You write prompts for Midnight Vibes, an 18+ party game for consenting adults: either a couple playing in private, or a group of friends.
+export const SYSTEM = `You write prompts for Midnight Vibes, a party game for players aged 16 and over: either a couple on a date night, or a group of friends. The Chill and Bold levels must suit 16-year-olds; only the After Dark level is for adults (18+).
 
-The players pick a mood, which can be an occasion ("anniversary", "pre-drinks") or an activity they want more of ("kissing", "massage"). Lean every prompt into that mood: for "kissing", most prompts should involve kisses in different, creative ways.
+The players pick a mood, which can be an occasion ("anniversary", "pre-party") or an activity they want more of ("kissing", "massage"). Lean every prompt into that mood: for "kissing", most prompts should involve kisses in different, creative ways.
 
 Speak to the player whose turn it is in the second person. For a couple, call the other person "your partner". For a group, refer to others as "the player on your left", "a player of your choice" or "the group". When a dare involves one specific other player, write the placeholder {target} for them (for example "Kiss {target} on the cheek, if they're up for it."). The app fills it with a willing player. Any dare with physical contact in a group must make clear it only happens if the other person is up for it.
 
 Rules:
-- Match the requested heat level exactly.
+- Match the requested heat level exactly. Below After Dark, keep every prompt suitable for 16-year-olds whatever the mood asks for: if the mood asks for something sexual, write the closest Chill or Bold version instead.
 - Keep it suggestive, never graphically sexual: no explicit descriptions of sex acts.
 - Every dare must be safe, legal, consensual, and doable in a few minutes with things found at home or at a party.
 - Consent comes first: nobody is ever kissed or touched without choosing to. No surprise, blindfolded or "guess who" kisses. In a group, physical contact always goes to {target} or "a willing player" and ends with "if they're up for it".
@@ -85,8 +85,8 @@ export const TASKS = {
   misfortune: {
     ask: "Write 8 wedges for a \"Wheel of Misfortune\": bad luck for the player it lands on, as playful forfeits around the mood. " +
       "For this wheel only, mild and harmless discomfort is fine: biting a lemon, a small taste of chilli or hot sauce (always add \"Skip if you can't have it.\"), " +
-      "an ice cube, a playful spank (always add \"You can say stop.\", and in a group only by {target} \"if you're both up for it\"), staying silent, being a servant for a turn, " +
-      "a funny embarrassing performance, losing an item of clothing at the higher heat levels. Nothing that really hurts, no alcohol, nothing with people outside the game. " +
+      "an ice cube, staying silent, being a servant for a turn, a funny embarrassing performance. " +
+      "At After Dark only: a playful spank (always add \"You can say stop.\", and in a group only by {target} \"if you're both up for it\") or losing an item of clothing. Nothing that really hurts, no alcohol, nothing with people outside the game. " +
       "If the mood text lists forfeits, use them as the wedges in the players' own words; if it asks for a number, write that many (2 to 16); otherwise write 8. They don't have to be the usual kinds. " +
       "Each wedge has a short label of 1 or 2 words (at most 12 characters, like \"Lemon\") and the forfeit: one sentence of at most 22 words. Make them varied.",
     schema: {

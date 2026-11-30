@@ -6,6 +6,7 @@ import { Platform, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import { AfterDarkSheet } from "@/components/AfterDarkSheet";
 import { FoundVia } from "@/components/FoundVia";
 import { SeoHead } from "@/components/SeoHead";
 import { trackSessionStart } from "@/lib/track";
@@ -38,6 +39,7 @@ export default function RootLayout() {
         <StatusBar style={darkUi ? "light" : "dark"} />
         <Stack screenOptions={{ headerShown: false, animation: "fade", contentStyle: { backgroundColor: c.bg } }} />
         <FoundVia />
+        <AfterDarkSheet />
         <SeoHead />
       </SafeAreaProvider>
     </GestureHandlerRootView>

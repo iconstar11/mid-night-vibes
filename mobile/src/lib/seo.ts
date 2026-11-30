@@ -2,14 +2,14 @@
 // The FAQ is shown on the welcome page AND sent as FAQPage data, so the two always match (Google requires it).
 
 export const SITE = "https://midnightvibes.online";
-export const TITLE = "Midnight Vibes: Free Truth or Dare, Spin the Wheel & Wheel of Misfortune for Couples & Parties";
+export const TITLE = "Midnight Vibes: Free Truth or Dare & Spin the Wheel for Game Night, Parties and Date Night";
 export const DESCRIPTION =
-  "Free adult party games for couples, friends, girls' night and boys' night: Truth or Dare, Spin the Wheel and Wheel of Misfortune, tailored by AI to your mood. No download, no sign-up.";
+  "Questions and dares for game night, parties, girls' night, boys' night and date night: Truth or Dare, Spin the Wheel and Wheel of Misfortune, tailored by AI to your mood. No download, no sign-up.";
 export const SHARE_IMAGE = `${SITE}/og.png`;
 
-export const HEADLINE = "Free Truth or Dare, Spin the Wheel and Wheel of Misfortune for couples and parties";
+export const HEADLINE = "Free Truth or Dare and Spin the Wheel for game night, parties and date night";
 export const INTRO =
-  "Midnight Vibes is a party game for adults that runs in your browser. Pick your group, set the heat, and play Truth or Dare, Spin the Wheel or the Wheel of Misfortune on one phone.";
+  "Midnight Vibes is a party game that runs in your browser. Pick who's playing, choose how bold to go, and play Truth or Dare, Spin the Wheel or the Wheel of Misfortune on one phone.";
 
 export const FAQ: { q: string; a: string }[] = [
   {
@@ -22,15 +22,15 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "What games can we play?",
-    a: "Truth or Dare, Spin the Wheel and the Wheel of Misfortune. Drinks are optional: switch them off and water works just as well.",
+    a: "Truth or Dare, Spin the Wheel and the Wheel of Misfortune: funny questions, silly forfeits and dares, for friends, besties and couples.",
   },
   {
     q: "Who is it for?",
-    a: "Adults aged 18 and over: couples, friends, girls' night and boys' night. Each group gets its own cards.",
+    a: "Players aged 16 and over: a party of friends, girls' night, boys' night or a date night for two. Each group gets its own cards. There's also an optional After Dark level for players who are all 18 or over, off unless you turn it on.",
   },
   {
-    q: "How spicy does it get?",
-    a: "You choose the heat: Flirty, Steamy or Spicy. It can rise slowly as you play, starting mild, and you can undo it or turn it off in settings.",
+    q: "Can we start easy?",
+    a: "Yes. Start at Chill for fun questions and easy dares, or Bold when the room is warmed up. The game can move up slowly as you play, and you can undo it or turn it off in settings.",
   },
   {
     q: "Can we use our own dares?",
@@ -56,7 +56,7 @@ export function structuredData() {
       browserRequirements: "Requires JavaScript",
       inLanguage: "en",
       isFamilyFriendly: false,
-      typicalAgeRange: "18-",
+      typicalAgeRange: "16-",
       image: SHARE_IMAGE,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     },

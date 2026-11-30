@@ -37,6 +37,7 @@ function Games() {
   const players = useGame((g) => g.players);
   const heat = useGame((g) => g.heat);
   const setHeat = useGame((g) => g.setHeat);
+  const afterDark = useGame((g) => g.afterDark);
   const heatRise = usePrefs((p) => p.heatRise);
   const mood = useGame((g) => g.mood);
   const aiState = useGame((g) => g.ai.state);
@@ -107,7 +108,7 @@ function Games() {
         </View>
 
         <View>
-          <Text style={[st.head, { color: c.muted }]}>How hot tonight?</Text>
+          <Text style={[st.head, { color: c.muted }]}>How bold tonight?</Text>
           <View style={[st.heat, { borderColor: c.line, backgroundColor: c.surface, boxShadow: `inset 0 2px 6px ${c.plum}26` }]} accessibilityRole="radiogroup">
             {HEAT_NAMES.map((h, i) => {
               const on = heat === i + 1;
@@ -115,7 +116,7 @@ function Games() {
                 <Pressable key={h} onPress={() => setHeat((i + 1) as Heat)} accessibilityRole="radio" accessibilityState={{ selected: on }}
                   style={[st.heatBtn, on && { backgroundColor: c.rose, boxShadow: `0 6px 16px ${c.rose}55` }]}>
                   <Text style={[st.heatText, { color: on ? c.onAccent : c.muted }]}>{h}</Text>
-                  <Text style={[st.flames, { color: on ? c.onAccent : c.muted }]}>{FLAMES[i]}</Text>
+                  <Text style={[st.flames, { color: on ? c.onAccent : c.muted }]}>{i === 2 && !afterDark ? "18+" : FLAMES[i]}</Text>
                 </Pressable>
               );
             })}

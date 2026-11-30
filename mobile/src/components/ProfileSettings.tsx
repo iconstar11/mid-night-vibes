@@ -45,6 +45,9 @@ export function ProfileSettings() {
   const fillHeat = usePrefs((p) => p.fillHeat);
   const heatRise = usePrefs((p) => p.heatRise);
   const setFillHeat = useGame((g) => g.setFillHeat);
+  const setDrinks = useGame((g) => g.setDrinks);
+  const afterDark = useGame((g) => g.afterDark);
+  const setAfterDark = useGame((g) => g.setAfterDark);
   useEffect(() => { setName(p.name); }, [p.name]);
   const saved = () => run(Promise.resolve(""));
   const saveName = () => { if (name.trim() !== p.name) run(saveProfile({ name })); };
@@ -83,9 +86,11 @@ export function ProfileSettings() {
           right={<Toggle value={sound} onChange={(v) => { setPrefs({ sound: v }); saved(); }} label="Sounds" />} />
         <Row icon="vibrate" tint={t.brass} title="Vibration" detail="Small buzzes on phones when the wheel ticks and cards are picked."
           right={<Toggle value={vibration} onChange={(v) => { setPrefs({ vibration: v }); saved(); }} label="Vibration" />} />
-        <Row icon="glass" tint={t.wine} title="Drinks in Misfortune" detail="Adds sip forfeits. Water or juice works just as well."
-          right={<Toggle value={drinks} onChange={(v) => { setPrefs({ drinks: v }); saved(); }} label="Drinks in Wheel of Misfortune" />} />
-        <Row icon="rise" tint={t.wine} title="Heat rises over time" detail="Starts where you pick and moves up (Flirty, Steamy, Spicy) as the room warms up. Undo any time."
+        <Row icon="flame" tint={t.plum} title="After Dark (18+)" detail="The boldest cards and drink forfeits, for players who are all 18 or older."
+          right={<Toggle value={afterDark} onChange={(v) => { setAfterDark(v); if (!v) saved(); }} label="After Dark, 18 and over" />} />
+        <Row icon="glass" tint={t.wine} title="Drinks in Misfortune" detail="18+. Adds sip forfeits. Water or juice works just as well."
+          right={<Toggle value={drinks && afterDark} onChange={(v) => { setDrinks(v); if (!v || afterDark) saved(); }} label="Drinks in Wheel of Misfortune" />} />
+        <Row icon="rise" tint={t.wine} title="Heat rises over time" detail="Starts where you pick and moves up (Chill, then Bold) as the room warms up. After Dark only once it's on. Undo any time."
           right={<Toggle value={heatRise ?? true} onChange={(v) => { setPrefs({ heatRise: v }); saved(); }} label="Heat rises over time" />} />
         <Row icon="flame" tint={t.rose} title="Heat of added sections" detail="When you paste fewer than 6 dares for a wheel, we add some to fill it."
           below={<Seg<"1" | "2" | "3"> value={String(fillHeat ?? 2) as "1" | "2" | "3"} onChange={(v) => { setFillHeat(Number(v) as 1 | 2 | 3); saved(); }} accent={c.rose} options={FILL_HEATS} />} />

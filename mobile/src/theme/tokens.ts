@@ -37,5 +37,6 @@ export function mix(a: string, b: string, t: number): string {
   return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join("");
 }
 
-export const HEAT_NAMES = ["Flirty", "Steamy", "Spicy"] as const;
+/** The heat levels. The app is 16+; After Dark is the 18+ level (see game/afterDark.ts). */
+export const HEAT_NAMES = ["Chill", "Bold", "After Dark"] as const;
 export const FLAMES = ["●○○", "●●○", "●●●"] as const;

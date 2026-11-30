@@ -1,5 +1,6 @@
 // Built-in content, copied from legacy/index.html. Decks: type -> heat level (0 Flirty, 1 Steamy, 2 Spicy).
 // {target} in a dare is filled with a matching player (see match.ts).
+import { AFTER_DARK_HEAT, wedgeFits } from "./afterDark";
 import type { CardType, Deck, GroupId, PairId, Wedge } from "./types";
 
 export const COUPLE: Deck = {
@@ -380,7 +381,7 @@ export const WHEELS: Record<"couple" | "group", Wedge[]> = {
 
 export const GROUPS: Record<GroupId, { name: string; moods: string[] }> = {
  "couple": {
-  "name": "Couple",
+  "name": "Date Night",
   "moods": [
    "Kissing",
    "Massage",
@@ -390,10 +391,10 @@ export const GROUPS: Record<GroupId, { name: string; moods: string[] }> = {
   ]
  },
  "friends": {
-  "name": "Friends",
+  "name": "Party",
   "moods": [
-   "Kissing",
-   "Pre-drinks",
+   "Icebreakers",
+   "Pre-party",
    "Birthday",
    "New people",
    "Deep talk"
@@ -403,7 +404,7 @@ export const GROUPS: Record<GroupId, { name: string; moods: string[] }> = {
   "name": "Girls' night",
   "moods": [
    "Crush talk",
-   "Pre-drinks",
+   "Pre-party",
    "Hen party",
    "Sleepover",
    "Deep talk"
@@ -413,7 +414,7 @@ export const GROUPS: Record<GroupId, { name: string; moods: string[] }> = {
   "name": "Boys' night",
   "moods": [
    "Dating stories",
-   "Pre-drinks",
+   "Pre-party",
    "Stag do",
    "Game night",
    "Deep talk"
@@ -1251,19 +1252,24 @@ export function drawPool(pool: Wedge[], n: number, seed: number): Wedge[] {
 /** Built-in dares to top up a short pasted list: plain wedges only (no "their call"-style ones), at one heat. */
 export function fillWedges(deck: "couple" | "group", kind: "spin" | "misfortune", heat: number, n: number, seed: number, taken: string[] = []): Wedge[] {
  if (n <= 0) return [];
- const pool = (kind === "misfortune" ? MISFORTUNE : WHEELS)[deck].filter((w) => !w[2]?.kind && !taken.includes(w[0]));
+ const pool = (kind === "misfortune" ? MISFORTUNE : WHEELS)[deck].filter((w) => !w[2]?.kind && !taken.includes(w[0]) && wedgeFits(w, heat));
  return drawPool(pool, pool.length, seed).slice(0, n).map((w): Wedge => [w[0], [w[1][Math.min(heat, w[1].length) - 1]], { fill: true }]);
 }
 
+/** The built-in wedges allowed at this heat: below After Dark, no 18+ ones (see afterDark.ts). */
+const ageOk = (pool: Wedge[], heat: number) => (heat >= AFTER_DARK_HEAT ? pool : pool.filter((w) => wedgeFits(w, heat)));
+/** Chill and Bold share one wheel; After Dark gets its own. */
+const ageKey = (heat: number) => (heat >= AFTER_DARK_HEAT ? "ad" : "16");
+
 /** Spin the Wheel: AI wedges for the mood when there are some, else the built-in ones; with the thin wedges. */
-export function spinWheel(deck: "couple" | "group", ai?: Wedge[] | null, seed = 0): Wedge[] {
- return cached(ai?.length ? `spin-ai${idOf(ai)}` : `spin-${deck}-${seed}`, () => withSpecials(ai?.length ? ai : drawPool(WHEELS[deck], WHEEL_SIZE, seed)));
+export function spinWheel(deck: "couple" | "group", ai?: Wedge[] | null, seed = 0, heat = 1): Wedge[] {
+ return cached(ai?.length ? `spin-ai${idOf(ai)}` : `spin-${deck}-${seed}-${ageKey(heat)}`, () => withSpecials(ai?.length ? ai : drawPool(ageOk(WHEELS[deck], heat), WHEEL_SIZE, seed)));
 }
 
 /** The misfortune wheel: AI forfeits for the mood when there are some, else the built-in ones for the deck,
  *  with the drink wedges swapped in when drinks are on, and the thin wedges. */
-export function misfortuneWheel(deck: "couple" | "group", drinks: boolean, ai?: Wedge[] | null, seed = 0): Wedge[] {
+export function misfortuneWheel(deck: "couple" | "group", drinks: boolean, ai?: Wedge[] | null, seed = 0, heat = 1): Wedge[] {
  const extra = drinks ? MISFORTUNE_DRINKS[deck] : [];
- const base = ai?.length ? (drinks ? ai.slice(0, ai.length - 2) : ai) : drawPool(MISFORTUNE[deck], WHEEL_SIZE - extra.length, seed);
- return cached(`mis-${ai?.length ? "ai" + idOf(ai) : deck}-${deck}-${drinks}-${seed}`, () => withSpecials([...base, ...extra]));
+ const base = ai?.length ? (drinks ? ai.slice(0, ai.length - 2) : ai) : drawPool(ageOk(MISFORTUNE[deck], heat), WHEEL_SIZE - extra.length, seed);
+ return cached(`mis-${ai?.length ? "ai" + idOf(ai) : deck}-${deck}-${drinks}-${seed}-${ageKey(heat)}`, () => withSpecials([...base, ...extra]));
 }

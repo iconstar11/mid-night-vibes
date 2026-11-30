@@ -28,7 +28,7 @@ export default function Viewer() {
   const email = useAuth((a) => a.email);
   const room = String(code ?? "").toUpperCase();
   const hydrated = useGame((g) => g.hydrated);
-  if (!hydrated) return null; // the saved 18+ confirmation is still loading
+  if (!hydrated) return null; // the saved age confirmation is still loading
   if (!adult) return <GateView lead="You've been invited to a live game. Watch along as the host plays." onConfirm={() => bump(1)} />;
   if (!ready) return <Screen><Waiting text="One moment…" /></Screen>;
   if (!email) return <SignInToJoin code={room} />;
@@ -68,6 +68,9 @@ function Live({ code }: { code: string }) {
   const [result, setResult] = useState<Result | null>(null);
   const [hidden, setHidden] = useState(false); // viewer can dismiss the sheet locally
   const showResult = (r: Result | null) => { setResult(r); setHidden(false); };
+  // The host is at After Dark (18+): the cards stay hidden until this viewer says they're 18 or older
+  const afterDark = useGame((g) => g.afterDark);
+  const locked = snap?.heat === 3 && !afterDark;
 
   useEffect(() => {
     joinRoom(code);
@@ -100,6 +103,18 @@ function Live({ code }: { code: string }) {
         </View>
         {!snap ? (
           <Waiting text={status === "connecting" ? "Joining the room…" : "Waiting for the host…"} />
+        ) : locked ? (
+          <>
+            <Status snap={snap} hostHere={hostHere} />
+            <View style={{ gap: 10, marginTop: 12 }}>
+              <Title>The host turned on After Dark.</Title>
+              <Fine style={{ textAlign: "left" }}>After Dark is for adults only. To watch along, you must be 18 or older.</Fine>
+            </View>
+            <View style={{ marginTop: "auto", gap: 6 }}>
+              <Btn label="I'm 18 or older" onPress={() => useGame.setState({ afterDark: true })} />
+              <Btn kind="quiet" label="Leave" onPress={() => router.replace("/group")} />
+            </View>
+          </>
         ) : (
           <>
             <Status snap={snap} hostHere={hostHere} />
@@ -107,7 +122,7 @@ function Live({ code }: { code: string }) {
           </>
         )}
       </Screen>
-      <Sheet open={!!result && !hidden && snap?.screen === "wheel"} onClose={() => setHidden(true)}>
+      <Sheet open={!!result && !hidden && !locked && snap?.screen === "wheel"} onClose={() => setHidden(true)}>
         <Text style={[st.who, { color: c.onAccent }]}>{snap ? whoseTurn(snap) : ""}, this one's yours</Text>
         <Text style={[st.kind, { color: c.brass }]}>{(result?.ai ? "✦ " : "") + (result?.label ?? "")}</Text>
         <GlossText text={result?.text ?? ""} color={c.onAccent} style={[st.text, cardTextSize(result?.text ?? "", screenW, 32), { color: c.onAccent }]} />

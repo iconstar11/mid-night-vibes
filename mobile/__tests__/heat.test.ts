@@ -97,6 +97,20 @@ describe("rising in the store", () => {
     useGame.getState().setHeat(2);
     expect(useGame.getState().rise.paused).toBe(true);
   });
+  it("never rises into After Dark until someone has said 18+, and picking it asks first", () => {
+    start();
+    useGame.setState({ heat: 2, afterDark: false, askAfterDark: null });
+    for (let i = 0; i < 12; i++) useGame.getState().recordResult("done");
+    expect(useGame.getState().heat).toBe(2);
+    useGame.getState().setHeat(3);
+    expect(useGame.getState().heat).toBe(2);
+    expect(useGame.getState().askAfterDark).toEqual({ heat: 3 });
+    useGame.getState().confirmAfterDark();
+    expect(useGame.getState().afterDark).toBe(true);
+    expect(useGame.getState().heat).toBe(3);
+    useGame.getState().setAfterDark(false);
+    expect(useGame.getState().heat).toBe(2);
+  });
   it("the switch in settings turns it off", () => {
     start();
     setPrefs({ heatRise: false });

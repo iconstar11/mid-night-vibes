@@ -22,17 +22,17 @@ body = ImageFont.truetype(str(F / "Figtree_600SemiBold.ttf"), 38)
 small = ImageFont.truetype(str(F / "Figtree_400Regular.ttf"), 28)
 
 x = 90
-# 18+ seal
+# 16+ seal
 d.ellipse((x, 70, x + 84, 154), outline=BRASS, width=3)
-tw = d.textlength("18+", font=heavy)
-d.text((x + 42 - tw / 2, 97), "18+", font=heavy, fill=BRASS)
-d.text((x + 110, 98), "PARTY GAMES FOR ADULTS", font=heavy, fill=BRASS)
+tw = d.textlength("16+", font=heavy)
+d.text((x + 42 - tw / 2, 97), "16+", font=heavy, fill=BRASS)
+d.text((x + 110, 98), "GAME NIGHT · PARTIES · DATE NIGHT", font=heavy, fill=BRASS)
 
 d.text((x - 6, 170), "Midnight", font=serif, fill=INK)
 d.text((x - 6, 300), "Vibes", font=italic, fill=ROSE)
 
 d.text((x, 470), "Truth or Dare  ·  Spin the Wheel  ·  Wheel of Misfortune", font=body, fill=INK)
-d.text((x, 528), "Free for couples, friends and parties. No download.  midnightvibes.online", font=small, fill=MUTED)
+d.text((x, 528), "Free for friends, parties and date night. No download.  midnightvibes.online", font=small, fill=MUTED)
 
 # a small wheel on the right
 cx, cy, r = 980, 250, 150

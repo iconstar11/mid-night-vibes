@@ -145,6 +145,8 @@ export function GameBar({ game, who }: { game: string; who: string }) {
   const c = useColors();
   const heat = useGame((g) => g.heat);
   const setHeat = useGame((g) => g.setHeat);
+  // Tapping cycles the levels; After Dark joins the cycle once someone has said 18+ (picked on Home)
+  const top = useGame((g) => (g.afterDark ? 3 : 2));
   return (
     <View style={s.bar}>
       <RoundBtn icon="back" a11y="Back to games" onPress={() => (router.canGoBack() ? router.back() : router.replace("/home"))} />
@@ -154,7 +156,7 @@ export function GameBar({ game, who }: { game: string; who: string }) {
         <LiveBadge />
       </View>
       <SoundToggle />
-      <Pressable onPress={() => setHeat(((heat % 3) + 1) as 1 | 2 | 3)} accessibilityLabel="Change heat level"
+      <Pressable onPress={() => setHeat(((heat % top) + 1) as 1 | 2 | 3)} accessibilityLabel="Change heat level"
         style={[s.heatPill, { borderColor: c.line, backgroundColor: c.surface }]}>
         <Text style={[s.heatPillText, { color: c.ink }]}>{HEAT_NAMES[heat - 1]} </Text>
         <Text style={{ color: c.rose, fontSize: 10, letterSpacing: 1 }}>{FLAMES[heat - 1]}</Text>

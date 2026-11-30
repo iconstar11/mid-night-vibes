@@ -1,3 +1,4 @@
+import { AFTER_DARK_HEAT, isAfterDarkText } from "./afterDark";
 import { cardId } from "./cards";
 import { INTENSITY } from "./intensity";
 import { COUPLE, EXTRA, GROUP } from "./content";
@@ -14,6 +15,9 @@ export function shuffle<T>(list: readonly T[], rand = Math.random): T[] {
   return a;
 }
 
+/** Below After Dark, the 18+ cards that sit at a lower level stay out (see afterDark.ts). */
+const ageOk = (text: string, heat: Heat) => heat >= AFTER_DARK_HEAT || !isAfterDarkText(text);
+
 /** Every built-in prompt of a type for this group, up to and including the heat level. */
 export function poolFor(group: GroupId, type: CardType, heat: Heat): string[] {
   const pool: string[] = [];
@@ -25,7 +29,7 @@ export function poolFor(group: GroupId, type: CardType, heat: Heat): string[] {
       if (extra) pool.push(...extra[type][l]);
     }
   }
-  return pool;
+  return pool.filter((t) => ageOk(t, heat));
 }
 
 /** Same as poolFor, but each prompt with its heat level (1-3). */
@@ -40,7 +44,7 @@ function levelledPool(group: GroupId, type: CardType, heat: Heat): { text: strin
     const fits = group === "couple" ? p.deck === "couple" : p.deck === "group" || p.deck === group;
     if (fits && p.type === type && p.heat <= heat) out.push({ text: p.text, level: p.heat });
   }
-  return out;
+  return out.filter((p) => ageOk(p.text, heat));
 }
 
 export type Drawn = { text: string; id: string; top: boolean };

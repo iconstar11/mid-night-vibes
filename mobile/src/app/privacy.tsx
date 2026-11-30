@@ -73,8 +73,8 @@ const SECTIONS: LegalSection[] = [
     ],
   },
   {
-    h: "Adults only",
-    body: ["Midnight Vibes is for people aged 18 and over. We don't knowingly collect data from anyone under 18; if you think we have, tell us and we'll delete it."],
+    h: "Age",
+    body: ["Midnight Vibes is for people aged 16 and over. We don't knowingly collect data from anyone under 16; if you think we have, tell us and we'll delete it."],
   },
   {
     h: "Security and changes",
