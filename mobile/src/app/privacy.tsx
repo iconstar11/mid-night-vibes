@@ -16,7 +16,7 @@ const SECTIONS: LegalSection[] = [
         "Saved players, if you add them: their name and, if you choose, he/she and who they're into. Only people you add yourself are saved.",
         "Moods you type: sent to an AI service to write cards for you (see below). We keep a copy of popular moods and the AI's answer so the same mood can be served quickly, without linking it to you.",
         "Game stats: which built-in or AI cards were shown, skipped, done or starred, the heat level, group type and size, how long a card was on screen, when the heat rose, which link you arrived from (for example a social media post) and, if you answer it, where you found us. Stats are linked to your account's random ID, never contain names, emails, the moods you type or card text, and are deleted after 400 days. You can switch them off in Account → Privacy.",
-        "Payments: Paystack handles your card or M-Pesa details; we never receive your card number or M-Pesa PIN. We keep a payment reference, the plan, the amount, the date and whether it succeeded.",
+        "Payments: Creem, our payment provider and merchant of record, handles your payment details and billing address; we never receive your card number. We keep a payment reference, the plan, the amount, the date and whether it succeeded.",
         "On your device: your current game, players and settings are kept on your phone or browser so you don't have to type them again.",
       ],
     ],
@@ -41,7 +41,7 @@ const SECTIONS: LegalSection[] = [
       [
         "Supabase: database, sign-in and server functions.",
         "Cloudflare: hosting the website.",
-        "Paystack: payments by card and M-Pesa.",
+        "Creem: payments, as our merchant of record (it also handles taxes and receipts).",
         "Resend: sending account emails.",
         "AI services (Anthropic, Mistral and Venice AI): writing cards from the moods you set. They receive the mood, the heat level and the group type, not your name or email.",
         "Google: only if you choose Google sign-in.",

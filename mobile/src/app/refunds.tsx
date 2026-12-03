@@ -4,7 +4,7 @@ const SECTIONS: LegalSection[] = [
   {
     h: "7 days to change your mind",
     body: [
-      "If Premium isn't for you, ask for a refund within 7 days of your first purchase and we'll refund it in full. This covers your first purchase of any plan (Party pass, Monthly or Yearly), by card or M-Pesa.",
+      "If Premium isn't for you, ask for a refund within 7 days of your first purchase and we'll refund it in full. This covers your first purchase of any plan (Party pass, Monthly or Yearly).",
     ],
   },
   {
@@ -21,15 +21,15 @@ const SECTIONS: LegalSection[] = [
   {
     h: "Renewals and later purchases",
     body: [
-      "Monthly and Yearly card plans renew automatically until you cancel. Cancel any time in Account → \"Update card or cancel renewal\"; Premium stays on until the end of the period you've paid for. We don't refund a period that has already started, or purchases after your first one, except for the mistakes above.",
-      "Party passes and M-Pesa purchases don't renew, so there's nothing to cancel.",
+      `Monthly and Yearly plans renew automatically until you cancel. Cancel any time from Account, or by emailing ${CONTACT}; Premium stays on until the end of the period you've paid for. We don't refund a period that has already started, or purchases after your first one, except for the mistakes above.`,
+      "Party passes don't renew, so there's nothing to cancel.",
     ],
   },
   {
     h: "How to ask",
     body: [
-      `Email ${CONTACT} from the email address on your account. Say which purchase it is (the date and amount, or the Paystack receipt), and why. You don't need to give a long reason.`,
-      "We reply within 3 working days. Approved refunds go back the way you paid: to your card, or to your M-Pesa number. Card refunds can take 5 to 10 working days to show, depending on your bank. When a purchase is refunded, its Premium days end.",
+      `Email ${CONTACT} from the email address on your account. Say which purchase it is (the date and amount, or the receipt from Creem), and why. You don't need to give a long reason.`,
+      "We reply within 3 working days. Refunds are made through Creem, our payment provider, and go back the way you paid. They can take 5 to 10 working days to show, depending on your bank. When a purchase is refunded, its Premium days end.",
     ],
   },
   {
