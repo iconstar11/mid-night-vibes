@@ -145,7 +145,7 @@ function Roster() {
       {!!err && <Text style={[st.err, { color: c.rose }]}>{err}</Text>}
       <View style={{ marginTop: "auto", gap: 4 }}>
         <Btn label="Start playing" onPress={go} />
-        <Btn kind="quiet" label="Change group" onPress={() => router.back()} />
+        <Btn kind="quiet" label="Change group" onPress={() => router.replace("/group")} />
       </View>
     </Screen>
   );

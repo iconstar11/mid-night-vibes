@@ -79,7 +79,7 @@ function Names() {
       </View>
       <View style={{ marginTop: "auto", gap: 4 }}>
         <Btn label="Continue" onPress={go} />
-        <Btn kind="quiet" label="Not a couple? Change group" onPress={() => router.back()} />
+        <Btn kind="quiet" label="Not a couple? Change group" onPress={() => router.replace("/group")} />
       </View>
     </Screen>
   );

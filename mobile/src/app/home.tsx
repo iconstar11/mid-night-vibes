@@ -97,7 +97,11 @@ function Games() {
         </View>
 
         <View style={{ gap: 6 }}>
-        <Text style={[st.kicker, { color: c.brass }]}>✦  TONIGHT · {GROUPS[group].name.toUpperCase()}</Text>
+        <Press onPress={() => router.push("/group")} scale={0.96} accessibilityRole="button" accessibilityLabel={`Change group, now ${GROUPS[group].name}`}
+          style={[st.groupPill, { borderColor: c.brass + "66", backgroundColor: c.surface }]}>
+          <Text style={[st.kicker, { color: c.brass }]}>✦  TONIGHT · {GROUPS[group].name.toUpperCase()}</Text>
+          <Text style={[st.kicker, { color: c.rose }]}>✎ CHANGE</Text>
+        </Press>
         <Text style={[st.hello, { color: c.ink }]}>
           Hey,{" "}
           <Text onPress={() => router.push(group === "couple" ? "/couple" : "/players")} accessibilityRole="button" accessibilityLabel="Change players"
@@ -218,6 +222,7 @@ const st = StyleSheet.create({
   bar: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10, minHeight: 44 },
   brand: { fontFamily: font.display, fontSize: 25, flexShrink: 1 },
   kicker: { fontFamily: font.heavy, fontSize: 11, letterSpacing: 1.5 },
+  groupPill: { alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: 10, minHeight: 36, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1 },
   riseRow: { flexDirection: "row", alignItems: "center", gap: 6, marginTop: 8, paddingHorizontal: 6 },
   riseText: { fontFamily: font.body, fontSize: 12.5 },
   head: { fontFamily: font.heavy, fontSize: 11.5, letterSpacing: 1.4, textTransform: "uppercase", marginBottom: 8, paddingHorizontal: 6 },
