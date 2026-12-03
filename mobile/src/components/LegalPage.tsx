@@ -8,7 +8,7 @@ import { font, useColors } from "@/theme/tokens";
 
 export const OPERATOR = "Midnight Vibes (midnightvibes.online)";
 export const CONTACT = "hello@midnightvibes.online";
-export const UPDATED = "24 November 2026";
+export const UPDATED = "3 December 2026";
 
 /** A paragraph, or a list of points. */
 export type Block = string | string[];

@@ -34,17 +34,28 @@ const SECTIONS: LegalSection[] = [
     body: [
       `When you set a mood, an AI writes cards and wheel sections for it. AI can make mistakes or write something that doesn't suit your group. We filter what it writes, but you decide what to play: skip anything you don't like, and email us at ${CONTACT} about anything that shouldn't be there.`,
       "Don't type anything into the mood box that you wouldn't want an AI service to process (see our Privacy policy).",
+      "Acceptable use of AI: you must not use the mood box, player names or likes to ask for, or try to get, any of the following. The AI is told never to write it, and we filter what it returns:",
+      [
+        "Sexually explicit or pornographic content, nudity, or graphic descriptions of sex acts (NSFW content).",
+        "Anything sexual involving, or aimed at, anyone under 18.",
+        "Hateful, harassing or threatening content, or content that targets a real person.",
+        "Violence, self-harm, illegal drugs or dangerous acts.",
+        "Anything else that is illegal.",
+      ],
+      "After Dark (18+) cards can be flirty and suggestive, but are never explicit. Trying to get round these rules, for example by rewording a mood to get explicit cards, can get your account limited or closed, and we may remove AI cards that break them.",
     ],
   },
   {
     h: "Premium",
     body: [
-      "Premium gives more AI moods each day and extra features. The plans, prices and what they include are shown in the app before you pay. The currency you'll be charged in is shown before you pay, and payments are handled by Paystack.",
+      "Premium gives more AI moods each day and extra features. The plans and prices, in US dollars, are:",
       [
-        "Party pass: one payment for a fixed number of days. It does not renew.",
-        "Monthly and Yearly by card: renew automatically at the end of each period until you cancel. Cancel any time in Account → \"Update card or cancel renewal\". Premium then stays on until the end of the period you paid for.",
-        "M-Pesa: buys a fixed number of days (30 for Monthly, 365 for Yearly). It does not renew.",
+        "Party pass: $2.99 for 7 days. One payment. It does not renew.",
+        "Monthly: $4.99 a month. Renews automatically every month until you cancel.",
+        "Yearly: $29.99 a year. Renews automatically every year until you cancel.",
       ],
+      "Payments are handled by Creem, our payment provider and merchant of record. Taxes may be added at checkout depending on where you live, and the final total is always shown before you pay.",
+      `You can cancel a renewing plan at any time from Account, or by emailing ${CONTACT}. Premium then stays on until the end of the period you paid for.`,
       "If we change a price, the new price applies from your next purchase or renewal, and we will tell you before a renewal at a new price. Refunds are covered by our Refund policy.",
     ],
   },
